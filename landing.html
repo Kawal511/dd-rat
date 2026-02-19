@@ -1,0 +1,1740 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gusteau's Restaurant — Anyone Can Cook</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300;1,600&family=VT323&family=Dancing+Script:wght@700&family=IM+Fell+English:ital@1&family=Playfair+Display:ital,wght@0,700;1,400&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --rouge: #8B0000;
+      --gold: #C8960C;
+      --cream: #F5E6C8;
+      --dark: #060408;
+      --brown: #3D1C00;
+      --eerie: #0d0008;
+      --purple-light: #c87820;
+      --purple-glow: rgba(160, 80, 0, 0.35);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #0d0008;
+      color: var(--cream);
+      font-family: 'Cormorant Garamond', serif;
+      overflow-x: hidden;
+      cursor: none !important;
+    }
+
+    *,
+    *::before,
+    *::after {
+      cursor: none !important;
+    }
+
+    /* ---- RAT PAW CURSOR ---- */
+    #cursor {
+      width: 26px;
+      height: 26px;
+      background: radial-gradient(circle at 40% 40%, #e8c890, #a06830);
+      border-radius: 60% 40% 60% 40%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 999999;
+      left: -100px;
+      top: -100px;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 10px rgba(200, 150, 80, 0.8), 0 0 24px rgba(180, 80, 0, 0.5);
+      will-change: left, top;
+    }
+
+    #cursor::before {
+      content: '';
+      position: absolute;
+      background: #8a5020;
+      border-radius: 50%;
+      width: 9px;
+      height: 11px;
+      top: -7px;
+      left: 1px;
+      transform: rotate(-20deg);
+    }
+
+    #cursor::after {
+      content: '';
+      position: absolute;
+      background: #8a5020;
+      border-radius: 50%;
+      width: 9px;
+      height: 11px;
+      top: -7px;
+      right: 1px;
+      transform: rotate(20deg);
+    }
+
+    /* GRAIN */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 99997;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+      opacity: 0.5;
+    }
+
+    #vignette {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 150;
+      background: radial-gradient(ellipse at 50% 50%, transparent 38%, rgba(4, 0, 6, 0.82) 100%);
+    }
+
+    #fog {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 140;
+      background: radial-gradient(ellipse at 15% 75%, rgba(50, 0, 80, 0.18) 0%, transparent 55%),
+        radial-gradient(ellipse at 85% 25%, rgba(80, 0, 0, 0.14) 0%, transparent 55%);
+      animation: fogDrift 9s ease-in-out infinite alternate;
+    }
+
+    @keyframes fogDrift {
+      from {
+        opacity: 0.5;
+        transform: translateX(-8px)
+      }
+
+      to {
+        opacity: 0.9;
+        transform: translateX(8px)
+      }
+    }
+
+    #rat-ghost {
+      position: fixed;
+      font-size: 48px;
+      pointer-events: none;
+      z-index: 8000;
+      opacity: 0;
+      transition: opacity 0.4s;
+      filter: drop-shadow(0 0 18px rgba(180, 0, 255, 0.9));
+      transform: scaleX(-1);
+    }
+
+    /* ============ NAVBAR ============ */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 10000;
+      background: linear-gradient(90deg, rgba(6, 2, 12, 0.98), rgba(14, 7, 2, 0.98));
+      border-bottom: 1px solid var(--gold);
+      box-shadow: 0 2px 30px rgba(160, 80, 0, 0.4);
+      padding: 0 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 66px;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      cursor: none;
+    }
+
+    .nav-logo img {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      object-fit: cover;
+      box-shadow: 0 0 16px rgba(200, 150, 12, 0.5);
+    }
+
+    .nav-logo-text {
+      font-family: 'Great Vibes', cursive;
+      font-size: 30px;
+      color: var(--gold);
+      text-shadow: 0 0 18px rgba(200, 150, 12, 0.6);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2px;
+    }
+
+    .nav-link {
+      font-family: 'VT323', monospace;
+      font-size: 16px;
+      padding: 7px 18px;
+      background: transparent;
+      border: 1px solid transparent;
+      color: rgba(230, 200, 150, 0.8);
+      text-decoration: none;
+      cursor: none;
+      transition: all 0.2s;
+      letter-spacing: 1px;
+    }
+
+    .nav-link:hover {
+      background: rgba(140, 60, 0, 0.35);
+      border-color: var(--gold);
+      color: var(--gold);
+      box-shadow: 0 0 12px rgba(200, 150, 12, 0.25);
+    }
+
+    /* ============ HERO ============ */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      padding: 90px 20px 60px;
+    }
+
+    .hero-bg-img {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background: url('loading_remi.png') center center / cover no-repeat;
+      opacity: 0.18;
+      filter: saturate(0.6);
+    }
+
+    .hero-bg-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(139, 0, 0, 0.35) 0%, transparent 60%),
+        radial-gradient(ellipse at 20% 60%, rgba(100, 40, 0, 0.4) 0%, transparent 55%),
+        radial-gradient(ellipse at 80% 80%, rgba(60, 0, 80, 0.3) 0%, transparent 50%),
+        linear-gradient(180deg, rgba(6, 0, 8, 0.55) 0%, rgba(8, 2, 4, 0.7) 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      max-width: 800px;
+    }
+
+    .hero-eyebrow {
+      font-family: 'VT323', monospace;
+      font-size: 15px;
+      letter-spacing: 7px;
+      color: rgba(200, 150, 80, 0.75);
+      margin-bottom: 18px;
+    }
+
+    .hero-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(64px, 11vw, 130px);
+      color: var(--gold);
+      text-shadow: 0 0 60px rgba(200, 150, 12, 0.5), 0 4px 24px rgba(0, 0, 0, 0.9);
+      line-height: 1;
+      margin-bottom: 24px;
+    }
+
+    .hero-title.glitch {
+      position: relative;
+      display: inline-block;
+    }
+
+    .hero-title.glitch::before,
+    .hero-title.glitch::after {
+      content: attr(data-text);
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      opacity: 0.7;
+    }
+
+    .hero-title.glitch::before {
+      color: #ff0060;
+      clip-path: polygon(0 0, 100% 0, 100% 35%, 0 35%);
+      animation: g1 3.5s infinite;
+    }
+
+    .hero-title.glitch::after {
+      color: #aa00ff;
+      clip-path: polygon(0 65%, 100% 65%, 100% 100%, 0 100%);
+      animation: g2 3.5s infinite;
+    }
+
+    @keyframes g1 {
+
+      0%,
+      88%,
+      100% {
+        transform: translate(0)
+      }
+
+      91% {
+        transform: translate(-3px, 1px)
+      }
+
+      94% {
+        transform: translate(3px, -1px)
+      }
+    }
+
+    @keyframes g2 {
+
+      0%,
+      88%,
+      100% {
+        transform: translate(0)
+      }
+
+      92% {
+        transform: translate(3px, -1px)
+      }
+
+      95% {
+        transform: translate(-3px, 1px)
+      }
+    }
+
+    .hero-sub {
+      font-family: 'IM Fell English', serif;
+      font-style: italic;
+      font-size: clamp(16px, 2.5vw, 22px);
+      color: rgba(245, 225, 190, 0.8);
+      letter-spacing: 2px;
+      margin-bottom: 16px;
+    }
+
+    .hero-divider {
+      width: 180px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 20px auto 22px;
+    }
+
+    .hero-desc {
+      font-size: 17px;
+      font-style: italic;
+      color: rgba(200, 165, 105, 0.75);
+      line-height: 1.9;
+      margin-bottom: 36px;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn-red {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 18px;
+      padding: 13px 38px;
+      background: linear-gradient(135deg, #7a0000, #4a0000);
+      border: 1px solid var(--gold);
+      color: var(--cream);
+      cursor: none;
+      box-shadow: 0 4px 22px rgba(120, 0, 0, 0.5);
+      letter-spacing: 1px;
+      transition: all 0.2s;
+    }
+
+    .btn-red:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(139, 0, 0, 0.7);
+    }
+
+    .btn-gold {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 18px;
+      padding: 13px 38px;
+      background: transparent;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      cursor: none;
+      letter-spacing: 1px;
+      transition: all 0.2s;
+    }
+
+    .btn-gold:hover {
+      background: var(--gold);
+      color: #0d0008;
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: 'VT323', monospace;
+      font-size: 13px;
+      color: rgba(200, 150, 80, 0.5);
+      letter-spacing: 3px;
+      animation: scrollBounce 2s infinite;
+    }
+
+    @keyframes scrollBounce {
+
+      0%,
+      100% {
+        transform: translateX(-50%) translateY(0)
+      }
+
+      50% {
+        transform: translateX(-50%) translateY(-8px)
+      }
+    }
+
+    /* ============ SECTIONS ============ */
+    section {
+      padding: 100px 20px;
+      position: relative;
+    }
+
+    .sec-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .sec-tag {
+      font-family: 'VT323', monospace;
+      font-size: 14px;
+      letter-spacing: 6px;
+      color: rgba(180, 100, 255, 0.6);
+      margin-bottom: 10px;
+    }
+
+    .sec-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(40px, 6vw, 70px);
+      color: var(--gold);
+      text-shadow: 0 0 28px rgba(200, 150, 12, 0.3);
+      margin-bottom: 8px;
+      line-height: 1.1;
+    }
+
+    .sec-rule {
+      width: 150px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 18px 0 40px;
+    }
+
+    /* ============ ABOUT ============ */
+    #about {
+      background: linear-gradient(180deg, #080106, #0d0606);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 56px;
+      align-items: center;
+    }
+
+    .about-text p {
+      font-size: 17px;
+      line-height: 1.95;
+      color: rgba(240, 222, 190, 0.88);
+      margin-bottom: 16px;
+    }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 28px;
+    }
+
+    .stat-box {
+      background: linear-gradient(135deg, rgba(28, 8, 0, 0.95), rgba(18, 4, 0, 0.9));
+      border: 1px solid rgba(200, 150, 12, 0.28);
+      padding: 18px;
+      text-align: center;
+      transition: all 0.3s;
+    }
+
+    .stat-box:hover {
+      border-color: var(--gold);
+      box-shadow: 0 0 22px rgba(200, 150, 12, 0.18);
+    }
+
+    .stat-num {
+      font-family: 'VT323', monospace;
+      font-size: 46px;
+      color: var(--gold);
+    }
+
+    .stat-lbl {
+      font-family: 'VT323', monospace;
+      font-size: 12px;
+      color: #777;
+      letter-spacing: 2px;
+      margin-top: 2px;
+    }
+
+    .about-img-frame {
+      background: linear-gradient(135deg, #180700, #0d0306);
+      border: 2px solid rgba(200, 150, 12, 0.35);
+      box-shadow: 0 0 60px rgba(100, 0, 0, 0.35), 0 0 100px rgba(100, 0, 180, 0.12);
+      padding: 28px;
+      text-align: center;
+      position: relative;
+    }
+
+    .about-img-frame::before {
+      content: '';
+      position: absolute;
+      inset: 7px;
+      border: 1px solid rgba(200, 150, 12, 0.12);
+      pointer-events: none;
+    }
+
+    .about-img-frame img {
+      width: 100%;
+      max-width: 200px;
+      filter: drop-shadow(0 0 24px rgba(200, 100, 0, 0.5));
+      animation: floatAnim 3s ease-in-out infinite;
+    }
+
+    @keyframes floatAnim {
+
+      0%,
+      100% {
+        transform: translateY(0)
+      }
+
+      50% {
+        transform: translateY(-10px)
+      }
+    }
+
+    .about-caption {
+      font-family: 'Dancing Script', cursive;
+      font-size: 22px;
+      color: var(--gold);
+      margin-top: 14px;
+    }
+
+    /* ============ CHARACTERS ============ */
+    #characters {
+      background: linear-gradient(180deg, #0d0606, #06020e);
+    }
+
+    .char-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 22px;
+    }
+
+    .char-card {
+      background: linear-gradient(160deg, #100616, #180a00);
+      border: 1px solid rgba(120, 0, 200, 0.28);
+      padding: 0 0 24px 0;
+      text-align: center;
+      transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+      position: relative;
+      overflow: hidden;
+      cursor: none;
+    }
+
+    .char-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--rouge), var(--purple-light), var(--gold));
+      transform: scaleX(0);
+      transition: transform 0.35s;
+    }
+
+    .char-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--purple-light);
+      box-shadow: 0 22px 60px rgba(120, 0, 200, 0.22);
+    }
+
+    .char-card:hover::after {
+      transform: scaleX(1);
+    }
+
+    .char-img-wrap {
+      width: 100%;
+      height: 260px;
+      overflow: hidden;
+      background: #0a0410;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .char-img-wrap img {
+      max-height: 260px;
+      width: auto;
+      object-fit: contain;
+      object-position: bottom center;
+      transition: transform 0.4s;
+      filter: drop-shadow(0 0 12px rgba(200, 100, 0, 0.3));
+    }
+
+    .char-card:hover .char-img-wrap img {
+      transform: scale(1.06);
+    }
+
+    .char-body {
+      padding: 18px 20px 0;
+    }
+
+    .char-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-style: italic;
+      color: var(--gold);
+      margin-bottom: 5px;
+    }
+
+    .char-role {
+      font-family: 'VT323', monospace;
+      font-size: 13px;
+      color: rgba(200, 120, 255, 0.8);
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+    }
+
+    .char-desc {
+      font-size: 13px;
+      color: rgba(200, 178, 148, 0.78);
+      line-height: 1.7;
+      font-style: italic;
+    }
+
+    .char-stars {
+      margin-top: 12px;
+      color: var(--gold);
+      font-size: 15px;
+      letter-spacing: 3px;
+    }
+
+    /* ============ MENU ============ */
+    #menu {
+      background: linear-gradient(160deg, rgba(252, 246, 236, 0.98), rgba(242, 234, 218, 0.99));
+      color: #2a1505;
+    }
+
+    #menu .sec-title {
+      color: #7a2008;
+      text-shadow: none;
+    }
+
+    #menu .sec-tag {
+      color: #8a5820;
+    }
+
+    #menu .sec-rule {
+      background: linear-gradient(90deg, transparent, #b07830, transparent);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+    }
+
+    .menu-col {
+      padding: 0 24px;
+    }
+
+    .menu-sec-head {
+      font-family: 'Great Vibes', cursive;
+      font-size: 30px;
+      color: #8b3a10;
+      margin: 24px 0 14px;
+    }
+
+    .menu-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 11px 0;
+      border-bottom: 1px dotted rgba(160, 100, 30, 0.3);
+      cursor: none;
+      transition: background 0.2s, padding 0.2s;
+    }
+
+    .menu-row:hover {
+      background: rgba(150, 70, 15, 0.07);
+      padding-left: 8px;
+      padding-right: 8px;
+    }
+
+    .menu-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 17px;
+      color: #2a1505;
+    }
+
+    .menu-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 15px;
+      color: #8b3a10;
+      font-weight: 700;
+      white-space: nowrap;
+      margin-left: 8px;
+    }
+
+    .menu-sub {
+      font-size: 11px;
+      color: #7a5030;
+      font-style: italic;
+      display: block;
+      margin-top: 2px;
+    }
+
+    .menu-remy-note {
+      margin-top: 28px;
+      background: rgba(160, 80, 20, 0.1);
+      border: 1px solid rgba(200, 150, 12, 0.32);
+      padding: 18px;
+      border-left: 3px solid #b07830;
+    }
+
+    /* ============ MOUSE HISTORY ============ */
+    #mouse-story {
+      background: linear-gradient(180deg, #06020e, #0d0506);
+    }
+
+    .timeline {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .t-item {
+      display: grid;
+      grid-template-columns: 100px 1fr;
+      gap: 24px;
+      padding: 26px 0 26px 28px;
+      border-left: 2px solid rgba(200, 150, 12, 0.22);
+      position: relative;
+    }
+
+    .t-item::before {
+      content: '';
+      position: absolute;
+      left: -7px;
+      top: 30px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 14px rgba(200, 150, 12, 0.7);
+    }
+
+    .t-year {
+      font-family: 'VT323', monospace;
+      font-size: 19px;
+      color: var(--gold);
+      padding-top: 2px;
+    }
+
+    .t-text h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 17px;
+      font-style: italic;
+      color: var(--cream);
+      margin-bottom: 6px;
+    }
+
+    .t-text p {
+      font-size: 14px;
+      color: rgba(200, 178, 148, 0.78);
+      line-height: 1.75;
+    }
+
+    .mouse-hero {
+      font-size: 90px;
+      text-align: center;
+      margin: 36px 0;
+      filter: drop-shadow(0 0 28px rgba(200, 100, 0, 0.5));
+    }
+
+    /* ============ FUN FEATURES ============ */
+    #fun {
+      background: linear-gradient(180deg, #0d0506, #080106);
+    }
+
+    .fun-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 18px;
+    }
+
+    .fun-card {
+      background: linear-gradient(145deg, #0d0814, #120a00);
+      border: 1px solid rgba(120, 0, 200, 0.22);
+      padding: 24px;
+      cursor: none;
+      transition: all 0.3s;
+    }
+
+    .fun-card:hover {
+      border-color: var(--gold);
+      box-shadow: 0 0 28px rgba(200, 150, 12, 0.15);
+      transform: scale(1.025);
+    }
+
+    .fun-icon {
+      font-size: 38px;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .fun-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 17px;
+      font-style: italic;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .fun-desc {
+      font-size: 13px;
+      color: rgba(200, 178, 148, 0.78);
+      line-height: 1.7;
+    }
+
+    .fun-badge {
+      display: inline-block;
+      font-family: 'VT323', monospace;
+      font-size: 11px;
+      padding: 2px 8px;
+      margin-top: 10px;
+      border: 1px solid var(--purple-light);
+      color: var(--purple-light);
+    }
+
+    /* ============ FOOTER ============ */
+    footer {
+      padding: 60px 20px 40px;
+      text-align: center;
+      background: linear-gradient(180deg, #080106, #050103);
+      border-top: 1px solid rgba(200, 150, 12, 0.2);
+    }
+
+    .footer-logo {
+      font-family: 'Great Vibes', cursive;
+      font-size: 56px;
+      color: var(--gold);
+      text-shadow: 0 0 40px rgba(200, 150, 12, 0.35);
+      margin-bottom: 10px;
+    }
+
+    .footer-sub {
+      font-family: 'IM Fell English', serif;
+      font-style: italic;
+      font-size: 15px;
+      color: rgba(200, 158, 100, 0.6);
+      letter-spacing: 2px;
+      margin-bottom: 24px;
+    }
+
+    .footer-rule {
+      width: 180px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(200, 150, 12, 0.4), transparent);
+      margin: 18px auto;
+    }
+
+    .footer-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 17px;
+      color: rgba(200, 178, 148, 0.65);
+      max-width: 480px;
+      margin: 0 auto;
+      line-height: 1.85;
+    }
+
+    .footer-credit {
+      font-family: 'VT323', monospace;
+      font-size: 12px;
+      color: #3a3030;
+      margin-top: 28px;
+      letter-spacing: 2px;
+    }
+
+    /* ============ REVEAL ============ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ============ POPUPS ============ */
+    @keyframes popIn {
+      from {
+        transform: scale(0.5) rotate(-5deg);
+        opacity: 0
+      }
+
+      to {
+        transform: scale(1) rotate(0);
+        opacity: 1
+      }
+    }
+
+    #popup-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      z-index: 90000;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #popup-overlay.show {
+      display: flex;
+    }
+
+    #popup-box {
+      background: linear-gradient(135deg, #0d0014, #140d04);
+      border: 2px solid var(--purple-light);
+      box-shadow: 0 0 50px rgba(140, 0, 200, 0.5);
+      padding: 32px 36px;
+      max-width: 440px;
+      width: 92%;
+      position: relative;
+      animation: popIn 0.3s cubic-bezier(.34, 1.56, .64, 1);
+    }
+
+    #popup-close {
+      position: absolute;
+      top: 10px;
+      right: 14px;
+      background: none;
+      border: none;
+      font-size: 22px;
+      color: #666;
+      cursor: none;
+    }
+
+    #popup-close:hover {
+      color: #ff4444;
+    }
+
+    #popup-title {
+      font-family: 'VT323', monospace;
+      font-size: 22px;
+      color: var(--purple-light);
+      margin-bottom: 12px;
+    }
+
+    #popup-body {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 16px;
+      color: var(--cream);
+      line-height: 1.65;
+    }
+
+    .popup-btn {
+      margin-top: 20px;
+      font-family: 'VT323', monospace;
+      font-size: 18px;
+      padding: 8px 26px;
+      border: 1px solid var(--gold);
+      background: transparent;
+      color: var(--gold);
+      cursor: none;
+    }
+
+    .popup-btn:hover {
+      background: var(--gold);
+      color: #0d0008;
+    }
+
+    /* ============ FIRE OVERLAY ============ */
+    #fire-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 95000;
+      pointer-events: none;
+      display: none;
+      overflow: hidden;
+    }
+
+    #fire-overlay.active {
+      display: block;
+    }
+
+    .flame {
+      position: absolute;
+      bottom: -20px;
+      border-radius: 50% 50% 20% 20%;
+      animation: riseFlame linear infinite;
+      filter: blur(1px);
+      mix-blend-mode: screen;
+    }
+
+    @keyframes riseFlame {
+      0% {
+        transform: translateY(0) scaleX(1);
+        opacity: 1
+      }
+
+      50% {
+        transform: translateY(-42vh) scaleX(0.65);
+        opacity: 0.8
+      }
+
+      100% {
+        transform: translateY(-105vh) scaleX(0.4);
+        opacity: 0
+      }
+    }
+
+    .fire-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 100%, rgba(255, 80, 0, 0.55) 0%, rgba(180, 20, 0, 0.38) 30%, rgba(80, 0, 60, 0.28) 60%, transparent 80%);
+      animation: firePulse 0.5s ease-in-out infinite alternate;
+    }
+
+    @keyframes firePulse {
+      from {
+        opacity: 0.7
+      }
+
+      to {
+        opacity: 1
+      }
+    }
+
+    @keyframes shakeIt {
+
+      0%,
+      100% {
+        transform: translateX(0)
+      }
+
+      25% {
+        transform: translateX(-5px) rotate(-0.4deg)
+      }
+
+      75% {
+        transform: translateX(5px) rotate(0.4deg)
+      }
+    }
+
+    .shaking {
+      animation: shakeIt 0.3s ease infinite;
+    }
+
+    /* RAT FLOOD */
+    #rat-flood {
+      position: fixed;
+      inset: 0;
+      z-index: 92000;
+      pointer-events: none;
+      display: none;
+      overflow: hidden;
+    }
+
+    /* CHEW TOAST */
+    #chew-toast {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      z-index: 88000;
+      font-family: 'VT323', monospace;
+      font-size: 17px;
+      color: var(--gold);
+      background: linear-gradient(135deg, #0d0008, #100800);
+      border: 1px solid var(--gold);
+      padding: 9px 18px;
+      opacity: 0;
+      transition: opacity 0.3s;
+      pointer-events: none;
+      box-shadow: 0 0 18px rgba(200, 150, 12, 0.3);
+    }
+
+    #chew-toast.show {
+      opacity: 1;
+    }
+
+    @media(max-width:768px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .menu-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links .nav-link:nth-child(n+4) {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="vignette"></div>
+  <div id="fog"></div>
+  <div id="cursor"></div>
+  <div id="rat-ghost">🐀</div>
+  <div id="chew-toast">🐀 *chew chew*</div>
+  <div id="fire-overlay">
+    <div class="fire-bg"></div>
+  </div>
+  <div id="rat-flood"></div>
+
+  <!-- POPUP -->
+  <div id="popup-overlay">
+    <div id="popup-box">
+      <button id="popup-close" onclick="closePopup()">✕</button>
+      <div id="popup-title"></div>
+      <div id="popup-body"></div>
+      <button class="popup-btn" onclick="closePopup()">Got it</button>
+    </div>
+  </div>
+
+  <!-- ========= NAVBAR ========= -->
+  <nav>
+    <a class="nav-logo" href="#hero">
+      <img src="gusteau.png" alt="Gusteau's">
+      <span class="nav-logo-text">Gusteau's</span>
+    </a>
+    <div class="nav-links">
+      <a class="nav-link" href="#about">About</a>
+      <a class="nav-link" href="#characters">Characters</a>
+      <a class="nav-link" href="#menu">Menu</a>
+      <a class="nav-link" href="#mouse-story">Mouse History</a>
+      <a class="nav-link" href="#fun">Fun Features</a>
+    </div>
+  </nav>
+
+  <!-- ========= HERO ========= -->
+  <section id="hero">
+    <div class="hero-bg-img"></div>
+    <div class="hero-bg-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">EST. PARIS — SINCE REMY ARRIVED</div>
+      <h1 class="hero-title glitch" data-text="Gusteau's">Gusteau's</h1>
+      <p class="hero-sub">Anyone Can Cook — Even a Rat.</p>
+      <div class="hero-divider"></div>
+      <p class="hero-desc">A five-star restaurant where the magic happens under every chef's hat,<br>and the true genius
+        may be hiding right above the hairline.</p>
+      <div class="hero-btns">
+        <button class="btn-red" onclick="scrollTo('#menu')">View Our Menu</button>
+        <button class="btn-gold" onclick="window.location.href='DesignDisaster_SPIT/INDEX.html'">🔥 Start
+          Cooking</button>
+      </div>
+    </div>
+    <div class="hero-scroll">↓ SCROLL TO DISCOVER ↓</div>
+  </section>
+
+  <!-- ========= ABOUT ========= -->
+  <section id="about">
+    <div class="sec-inner">
+      <div class="sec-tag reveal">OUR STORY</div>
+      <h2 class="sec-title reveal">About the Restaurant</h2>
+      <div class="sec-rule reveal"></div>
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p>Gusteau's is Paris's most celebrated fine-dining establishment — a place where the philosophy <em>"Anyone
+              Can Cook"</em> is not merely a motto, but a lived reality. Founded by the legendary Chef Auguste Gusteau,
+            the restaurant earned five Michelin stars before his untimely departure.</p>
+          <p>Under the secret guidance of Remy — a remarkably gifted rat with an extraordinary palate — and the willing
+            cooperation of Alfredo Linguini, Gusteau's has returned to its former glory, serving dishes that would make
+            even the fiercest critic weep with joy.</p>
+          <p>We believe great food is an act of love. Come hungry. Leave transformed.</p>
+          <div class="about-stats">
+            <div class="stat-box reveal">
+              <div class="stat-num">5 ★</div>
+              <div class="stat-lbl">MICHELIN STARS</div>
+            </div>
+            <div class="stat-box reveal">
+              <div class="stat-num">1</div>
+              <div class="stat-lbl">RAT IN CHARGE</div>
+            </div>
+            <div class="stat-box reveal">
+              <div class="stat-num">247°</div>
+              <div class="stat-lbl">KITCHEN TEMP (C)</div>
+            </div>
+            <div class="stat-box reveal">
+              <div class="stat-num">∞</div>
+              <div class="stat-lbl">PASSION</div>
+            </div>
+          </div>
+        </div>
+        <div class="reveal">
+          <div class="about-img-frame">
+            <img src="loading_remi.png" alt="Remy with spoon">
+            <div class="about-caption">Chef Remy, Executive Consultant</div>
+            <div style="font-family:'VT323',monospace;font-size:12px;color:#666;margin-top:6px;letter-spacing:2px;">
+              LOCATION: UNDER THE HAT</div>
+            <div
+              style="margin-top:14px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:13px;color:rgba(200,158,100,0.65);line-height:1.7;">
+              "Not to be told to anyone. Ever."<br><span style="font-size:12px;color:#555">— Alfredo Linguini</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========= CHARACTERS ========= -->
+  <section id="characters">
+    <div class="sec-inner">
+      <div class="sec-tag reveal">THE TEAM</div>
+      <h2 class="sec-title reveal">Our Chefs &amp; Characters</h2>
+      <div class="sec-rule reveal"></div>
+      <p class="reveal" style="font-style:italic;color:rgba(200,158,100,0.72);margin-bottom:32px;font-size:15px;">The
+        team behind Gusteau's magic — some more visible than others.</p>
+      <div class="char-grid">
+
+        <div class="char-card reveal">
+          <div class="char-img-wrap">
+            <img src="remi.png" alt="Remy">
+          </div>
+          <div class="char-body">
+            <div class="char-name">Remy</div>
+            <div class="char-role">EXECUTIVE CHEF (UNOFFICIAL)</div>
+            <p class="char-desc">A Parisian rat with an extraordinary gift for flavor. Controls a human chef via his
+              hair. Trained by instinct, mentored by the ghost of Gusteau. Limited only by his species.</p>
+            <div class="char-stars">★★★★★</div>
+          </div>
+        </div>
+
+        <div class="char-card reveal">
+          <div class="char-img-wrap">
+            <img src="linguini.png" alt="Linguini">
+          </div>
+          <div class="char-body">
+            <div class="char-name">Alfredo Linguini</div>
+            <div class="char-role">HEAD CHEF (TECHNICALLY)</div>
+            <p class="char-desc">Son of Gusteau himself — though he didn't know it. Accident-prone young man whose
+              greatest skill is trusting the rat under his hat. Surprisingly decent at being controlled.</p>
+            <div class="char-stars">★★☆☆☆ (alone) &nbsp; ★★★★★ (with Remy)</div>
+          </div>
+        </div>
+
+        <div class="char-card reveal">
+          <div class="char-img-wrap">
+            <img src="colette.png" alt="Colette">
+          </div>
+          <div class="char-body">
+            <div class="char-name">Colette Tatou</div>
+            <div class="char-role">SOUS CHEF — FORMIDABLE</div>
+            <p class="char-desc">The only woman in Gusteau's kitchen, and the most technically skilled human on the
+              brigade. She keeps the knives sharp and suspects something is very wrong with Linguini's hair.</p>
+            <div class="char-stars">★★★★★</div>
+          </div>
+        </div>
+
+        <div class="char-card reveal">
+          <div class="char-img-wrap">
+            <img src="ego.png" alt="Anton Ego">
+          </div>
+          <div class="char-body">
+            <div class="char-name">Anton Ego</div>
+            <div class="char-role">FOOD CRITIC — FEARED</div>
+            <p class="char-desc">The most feared food critic in France. His pen has killed restaurants. His review of
+              Gusteau's ratatouille reduced him to tears and a childhood memory he will never forget.</p>
+            <div class="char-stars">★★★★★ (ratatouille only)</div>
+          </div>
+        </div>
+
+        <div class="char-card reveal">
+          <div class="char-img-wrap" style="align-items:center;">
+            <img src="gusteau.png" alt="Gusteau"
+              style="max-height:200px;border-radius:50%;border:2px solid rgba(200,150,12,0.4);">
+          </div>
+          <div class="char-body">
+            <div class="char-name">Auguste Gusteau</div>
+            <div class="char-role">FOUNDER — POSTHUMOUS ADVISOR</div>
+            <p class="char-desc">The greatest chef France ever produced. Author of "Anyone Can Cook." Appears to Remy as
+              a spirit guide, dispensing wisdom and encouragement from beyond.</p>
+            <div class="char-stars">★★★★★ (eternally)</div>
+          </div>
+        </div>
+
+        <div class="char-card reveal">
+          <div class="char-img-wrap">
+            <img src="skinner.png" alt="Skinner">
+          </div>
+          <div class="char-body">
+            <div class="char-name">Skinner</div>
+            <div class="char-role">FORMER HEAD CHEF — VILLAIN</div>
+            <p class="char-desc">Gusteau's diminutive but ferocious sous chef who seized control after Gusteau's death.
+              He suspects something is deeply wrong. He is right. He does not handle it well at all.</p>
+            <div class="char-stars">★★☆☆☆</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========= MENU ========= -->
+  <section id="menu">
+    <div class="sec-inner">
+      <div class="sec-tag reveal" style="color:#8a5820;">THE MENU</div>
+      <h2 class="sec-title reveal">Tasting Menu</h2>
+      <div class="sec-rule reveal"></div>
+      <p class="reveal" style="font-style:italic;color:#7a5030;margin-bottom:34px;font-size:15px;">Each dish personally
+        approved by Remy. Remy does not approve of everything.</p>
+      <div class="menu-grid">
+        <div class="menu-col">
+          <div class="menu-sec-head reveal">Starters</div>
+          <div class="menu-row reveal">
+            <div><span class="menu-name">Foie Gras with Figs</span><span class="menu-sub">Seared duck liver, fig
+                compote, brioche toast</span></div>
+            <div class="menu-price">€58</div>
+          </div>
+          <div class="menu-row reveal">
+            <div><span class="menu-name">Lobster Bisque with Black Truffle</span><span class="menu-sub">Atlantic
+                lobster, black truffle shaving, cream</span></div>
+            <div class="menu-price">€46</div>
+          </div>
+          <div class="menu-row reveal">
+            <div><span class="menu-name">Escargots in Garlic Butter</span><span class="menu-sub">Burgundy snails, herb
+                butter, puff pastry dome</span></div>
+            <div class="menu-price">€34</div>
+          </div>
+          <div class="menu-sec-head reveal" style="margin-top:24px;">Main Courses</div>
+          <div class="menu-row reveal">
+            <div><span class="menu-name">Remy's Ratatouille ✦</span><span class="menu-sub">Heirloom vegetables,
+                Provençal herbs, secret emulsion</span></div>
+            <div class="menu-price">€42</div>
+          </div>
+          <div class="menu-row reveal">
+            <div><span class="menu-name">Duck Confit with Truffle Sauce</span><span class="menu-sub">Duck leg confit,
+                truffle sauce, potato gratin</span></div>
+            <div class="menu-price">€64</div>
+          </div>
+          <div class="menu-row reveal">
+            <div><span class="menu-name">Braised Veal Shank</span><span class="menu-sub">Slow-braised veal, gremolata,
+                saffron risotto</span></div>
+            <div class="menu-price">€68</div>
+          </div>
+        </div>
+        <div class="menu-col">
+          <div class="menu-sec-head reveal">Desserts</div>
+          <div class="menu-row reveal">
+            <div><span class="menu-name">Grand Marnier Soufflé</span><span class="menu-sub">Classic French soufflé,
+                orange liqueur, cream</span></div>
+            <div class="menu-price">€22</div>
+          </div>
+          <div class="menu-row reveal">
+            <div><span class="menu-name">Vanilla Creme Brulee</span><span class="menu-sub">Madagascar vanilla,
+                caramelised crust, berries</span></div>
+            <div class="menu-price">€18</div>
+          </div>
+          <div class="menu-row reveal">
+            <div><span class="menu-name">Nonna's Tiramisu</span><span class="menu-sub">Mascarpone, espresso-soaked
+                biscuits, cacao</span></div>
+            <div class="menu-price">€16</div>
+          </div>
+          <div class="menu-remy-note reveal">
+            <div
+              style="font-family:'VT323',monospace;font-size:11px;color:#8a5820;letter-spacing:3px;margin-bottom:8px;">
+              REMY'S PERSONAL NOTE</div>
+            <p
+              style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:15px;color:#5a3010;line-height:1.75;">
+              "The ratatouille is non-negotiable. If you do not order it, I will be personally offended. Linguini will
+              not know this. But I will know."</p>
+            <div style="font-size:11px;color:#8a5820;margin-top:8px;">— Chef Remy (via Linguini's left eyebrow)</div>
+          </div>
+          <div class="reveal" style="margin-top:14px;text-align:center;">
+            <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:12px;color:#8a5820;">✦ All
+              prices include service. Rats eat free. ✦</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========= MOUSE HISTORY ========= -->
+  <section id="mouse-story">
+    <div class="sec-inner">
+      <div class="sec-tag reveal">RODENT RECORDS</div>
+      <h2 class="sec-title reveal">The Mouse — A Brief History</h2>
+      <div class="sec-rule reveal"></div>
+      <div class="mouse-hero reveal">🐭</div>
+      <div class="timeline">
+        <div class="t-item reveal">
+          <div class="t-year">Origin</div>
+          <div class="t-text">
+            <h4>Rodents and The Kitchen — Ancient Enemies</h4>
+            <p>Since humans first cooked food, mice and rats have been drawn to the heat, the scent, and the possibility
+              of scraps. For millennia the kitchen was a battlefield between chef and rodent — a war waged with traps
+              and brooms. Little did anyone know a rat would one day win it decisively.</p>
+          </div>
+        </div>
+        <div class="t-item reveal">
+          <div class="t-year">Biology</div>
+          <div class="t-text">
+            <h4>An Extraordinary Nose</h4>
+            <p>A rat's sense of smell is approximately 100,000 times more sensitive than a human's. They can distinguish
+              individual spices in a complex sauce, identify spoiled ingredients before they become visible, and detect
+              flavour combinations no human could imagine. Remy's palate is, in this sense, scientifically inevitable.
+            </p>
+          </div>
+        </div>
+        <div class="t-item reveal">
+          <div class="t-year">The Hat</div>
+          <div class="t-text">
+            <h4>The Chef's Hat — Perfect Concealment</h4>
+            <p>The tall white chef's hat has 100 pleats, representing the 100 ways to cook an egg. It is also, as Remy
+              discovered, exactly large enough to conceal one small genius rat with enough room to grab a few key hairs
+              and steer a full-grown human chef. This may not have been the original design intent.</p>
+          </div>
+        </div>
+        <div class="t-item reveal">
+          <div class="t-year">Legacy</div>
+          <div class="t-text">
+            <h4>Remy — The First and Only</h4>
+            <p>No rat before or since has achieved what Remy achieved: mastery of French haute cuisine, partnership with
+              a human chef, and the destruction of Anton Ego's previously impenetrable critical armour — all while
+              remaining completely undetected by the health inspector. He is still somewhere in Paris. Watching.
+              Cooking. Waiting.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========= FUN FEATURES ========= -->
+  <section id="fun">
+    <div class="sec-inner">
+      <div class="sec-tag reveal">KITCHEN EXTRAS</div>
+      <h2 class="sec-title reveal">Fun Features</h2>
+      <div class="sec-rule reveal"></div>
+      <div class="fun-grid">
+        <div class="fun-card reveal" onclick="triggerFire()"><span class="fun-icon">🔥</span>
+          <div class="fun-title">Set the Kitchen on Fire</div>
+          <p class="fun-desc">Remy insists the ideal cooking temperature is "very, very hot." One click and you will see
+            exactly what that looks like in a real kitchen. Colette is not pleased.</p><span class="fun-badge">CLICK
+            ME</span>
+        </div>
+        <div class="fun-card reveal" onclick="triggerRatFlood()"><span class="fun-icon">🐀</span>
+          <div class="fun-title">Summon the Rat Flood</div>
+          <p class="fun-desc">Every great kitchen has a few extra staff members who never appear on the payroll. Click
+            to meet them all at once. The health inspector has been notified. He is on his way.</p><span
+            class="fun-badge">RAT FLOOD</span>
+        </div>
+        <div class="fun-card reveal" onclick="playGusteauQuote()"><span class="fun-icon">👻</span>
+          <div class="fun-title">Gusteau Speaks</div>
+          <p class="fun-desc">The ghost of Auguste Gusteau appears at random moments to dispense wisdom, encouragement,
+            and occasionally very direct culinary criticism. Click to hear his wisdom.</p><span
+            class="fun-badge">WISDOM</span>
+        </div>
+        <div class="fun-card reveal" onclick="coletteWarning()"><span class="fun-icon">⚠️</span>
+          <div class="fun-title">Colette Is Watching</div>
+          <p class="fun-desc">She suspects something is wrong with Linguini's hair. She is always watching the kitchen.
+            One click activates the warning system. Do not adjust the hat.</p><span class="fun-badge">DANGER</span>
+        </div>
+        <div class="fun-card reveal" onclick="egoReview()"><span class="fun-icon">🎩</span>
+          <div class="fun-title">Anton Ego's Review</div>
+          <p class="fun-desc">The Grim Eater. His typewriter sounds like a death knell. His reviews have ended careers.
+            But faced with perfect ratatouille, even he remembered what it felt like to be a child.</p><span
+            class="fun-badge">CRITICAL</span>
+        </div>
+        <div class="fun-card reveal" onclick="souffleAlert()"><span class="fun-icon">😱</span>
+          <div class="fun-title">Souffle Collapse Alert</div>
+          <p class="fun-desc">The souffle is a living thing. It breathes, it rises, and sometimes it collapses just as
+            the critic arrives. Click to witness the tragedy. Remy is devastated.</p><span
+            class="fun-badge">FRAGILE</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========= FOOTER ========= -->
+  <footer>
+    <div class="footer-logo">Gusteau's</div>
+    <div class="footer-sub">— Anyone Can Cook —</div>
+    <img src="gusteau.jpg" alt="Gusteau's"
+      style="width:54px;height:54px;border-radius:50%;border:2px solid var(--gold);object-fit:cover;box-shadow:0 0 18px rgba(200,150,12,0.35);">
+    <div class="footer-rule"></div>
+    <div class="footer-quote">"If you are what you eat, then I only want to eat the good stuff."<br><span
+        style="font-size:13px;color:#4a3030;font-style:normal;">— Remy</span></div>
+    <div class="footer-credit">GUSTEAU'S RESTAURANT &nbsp;·&nbsp; PARIS &nbsp;·&nbsp; RAT CONTROLLED SINCE ALWAYS
+      &nbsp;·&nbsp; 🐀</div>
+  </footer>
+
+  <script>
+    /* ==== CURSOR ==== */
+    var cur = document.getElementById('cursor');
+    document.addEventListener('mousemove', function (e) {
+      cur.style.left = e.clientX + 'px';
+      cur.style.top = e.clientY + 'px';
+    }, { passive: true });
+
+    /* ==== TRAIL ==== */
+    var TC = ['#9b30d0', '#c87820', '#ff0060', '#ff4400', '#C8960C'];
+    document.addEventListener('mousemove', function (e) {
+      if (Math.random() > 0.35) return;
+      var d = document.createElement('div');
+      d.style.cssText = 'position:fixed;left:' + e.clientX + 'px;top:' + e.clientY + 'px;width:5px;height:5px;border-radius:50%;background:' + TC[Math.floor(Math.random() * TC.length)] + ';pointer-events:none;z-index:99998;opacity:0.8;transition:all 0.5s ease;';
+      document.body.appendChild(d);
+      setTimeout(function () { d.style.opacity = '0'; d.style.transform = 'scale(0)'; }, 40);
+      setTimeout(function () { if (d.parentNode) d.parentNode.removeChild(d); }, 580);
+    }, { passive: true });
+
+    /* ==== NAV SMOOTH SCROLL ==== */
+    document.querySelectorAll('a.nav-link').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        var target = document.querySelector(a.getAttribute('href'));
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    /* ==== REVEAL on SCROLL ==== */
+    var revObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) en.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(function (el) { revObs.observe(el); });
+
+    /* ==== RAT GHOST ==== */
+    var rg = document.getElementById('rat-ghost');
+    function showRat() {
+      rg.style.opacity = '1';
+      rg.style.left = Math.random() * (window.innerWidth - 70) + 'px';
+      rg.style.top = Math.random() * (window.innerHeight - 70) + 'px';
+      setTimeout(function () { rg.style.opacity = '0'; }, 750);
+    }
+    setInterval(showRat, 7000);
+
+    /* ==== AUDIO ==== */
+    var _actx = null;
+    function actx() {
+      if (!_actx) _actx = new (window.AudioContext || window.webkitAudioContext)();
+      if (_actx.state === 'suspended') _actx.resume();
+      return _actx;
+    }
+    function snd(type) {
+      try {
+        var c = actx(), t = c.currentTime, o, g, buf, src, bp;
+        if (type === 'chew') {
+          [0, 0.19].forEach(function (dl) {
+            buf = c.createBuffer(1, Math.floor(c.sampleRate * 0.09), c.sampleRate);
+            var d = buf.getChannelData(0);
+            for (var j = 0; j < d.length; j++) { var nt = j / c.sampleRate; d[j] = (Math.random() * 2 - 1) * Math.exp(-nt * 75) * 0.45 + Math.sin(6.28 * 300 * nt) * Math.exp(-nt * 55) * 0.22; }
+            src = c.createBufferSource(); src.buffer = buf;
+            g = c.createGain(); g.gain.setValueAtTime(0.6, t + dl); g.gain.exponentialRampToValueAtTime(0.001, t + dl + 0.1);
+            src.connect(g); g.connect(c.destination); src.start(t + dl);
+          });
+        } else if (type === 'click') {
+          o = c.createOscillator(); g = c.createGain();
+          o.type = 'triangle'; o.frequency.setValueAtTime(700, t); o.frequency.exponentialRampToValueAtTime(200, t + 0.06);
+          g.gain.setValueAtTime(0.22, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.1);
+          o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + 0.1);
+        } else if (type === 'nav') {
+          o = c.createOscillator(); g = c.createGain();
+          o.type = 'triangle'; o.frequency.setValueAtTime(900, t); o.frequency.exponentialRampToValueAtTime(1500, t + 0.07);
+          g.gain.setValueAtTime(0.15, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.13);
+          o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + 0.13);
+        } else if (type === 'fire') {
+          buf = c.createBuffer(1, Math.floor(c.sampleRate * 0.7), c.sampleRate);
+          var dd = buf.getChannelData(0);
+          for (var i = 0; i < dd.length; i++) { var nn = i / (c.sampleRate * 0.7); dd[i] = (Math.random() * 2 - 1) * Math.exp(-nn * 3) * 0.65; }
+          src = c.createBufferSource(); src.buffer = buf;
+          bp = c.createBiquadFilter(); bp.type = 'lowpass'; bp.frequency.value = 500;
+          g = c.createGain(); g.gain.setValueAtTime(0.45, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.7);
+          src.connect(bp); bp.connect(g); g.connect(c.destination); src.start(t);
+        } else if (type === 'screech') {
+          o = c.createOscillator(); g = c.createGain();
+          o.type = 'square'; o.frequency.setValueAtTime(1000, t); o.frequency.exponentialRampToValueAtTime(180, t + 0.22);
+          g.gain.setValueAtTime(0.22, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
+          o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + 0.22);
+        } else if (type === 'pop') {
+          o = c.createOscillator(); g = c.createGain();
+          o.type = 'sine'; o.frequency.setValueAtTime(550, t); o.frequency.linearRampToValueAtTime(950, t + 0.12);
+          g.gain.setValueAtTime(0.18, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.18);
+          o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + 0.18);
+        }
+      } catch (e) { }
+    }
+
+    /* ==== CHEW ON SCROLL ==== */
+    var lsy = 0, sth = 0;
+    window.addEventListener('scroll', function () {
+      var now = Date.now(), delta = Math.abs(window.scrollY - lsy); lsy = window.scrollY;
+      if (delta > 45 && now - sth > 550) {
+        sth = now; snd('chew');
+        var t = document.getElementById('chew-toast');
+        t.classList.add('show');
+        setTimeout(function () { t.classList.remove('show'); }, 1300);
+      }
+    }, { passive: true });
+
+    /* ==== CLICK SOUNDS ==== */
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('button,a,.fun-card,.char-card,.menu-row');
+      if (!b) return;
+      if (b.classList.contains('nav-link')) snd('nav');
+      else snd('click');
+    }, true);
+
+    /* ==== POPUP ==== */
+    function showPopup(title, body) {
+      document.getElementById('popup-title').textContent = title;
+      document.getElementById('popup-body').textContent = body;
+      document.getElementById('popup-overlay').classList.add('show');
+      snd('pop');
+    }
+    function closePopup() { document.getElementById('popup-overlay').classList.remove('show'); }
+
+    /* ==== FIRE ==== */
+    var FCOLORS = [['#ff4400', '#ff8800', '#ffcc00'], ['#ff0000', '#ff4400', '#ff8800'], ['#cc0000', '#ff2200', '#ff6600']];
+    function spawnFlames() {
+      var ov = document.getElementById('fire-overlay');
+      ov.querySelectorAll('.flame').forEach(function (f) { f.remove(); });
+      for (var i = 0; i < 55; i++) {
+        var fl = document.createElement('div'); fl.className = 'flame';
+        var fc = FCOLORS[Math.floor(Math.random() * FCOLORS.length)];
+        var sz = 18 + Math.random() * 75, lf = Math.random() * 108, dr = 0.7 + Math.random() * 1.6, dl = Math.random() * 1.5;
+        fl.style.cssText = 'width:' + sz + 'px;height:' + (sz * 1.65) + 'px;left:' + lf + '%;background:radial-gradient(ellipse at 50% 80%,' + fc[0] + ',' + fc[1] + ',' + fc[2] + ',transparent);animation-duration:' + dr + 's;animation-delay:-' + dl + 's;';
+        ov.appendChild(fl);
+      }
+    }
+    var fireOn = false;
+    function triggerFire() {
+      if (fireOn) return; fireOn = true;
+      spawnFlames();
+      document.getElementById('fire-overlay').classList.add('active');
+      document.body.classList.add('shaking');
+      snd('fire');
+      setTimeout(function () {
+        document.getElementById('fire-overlay').classList.remove('active');
+        document.body.classList.remove('shaking');
+        fireOn = false;
+      }, 3000);
+    }
+    setInterval(function () { if (Math.random() < 0.28) triggerFire(); }, 28000);
+
+    /* ==== RAT FLOOD ==== */
+    var rfOn = false;
+    function triggerRatFlood() {
+      if (rfOn) return; rfOn = true;
+      var ov = document.getElementById('rat-flood');
+      ov.style.display = 'block'; ov.innerHTML = '';
+      var W = window.innerWidth, H = window.innerHeight;
+      var ems = ['🐀', '🐀', '🐭', '🍽', '🥖', '🧀', '🐀'];
+      for (var i = 0; i < 65; i++) {
+        (function () {
+          var el = document.createElement('div');
+          el.style.cssText = 'position:absolute;font-size:' + (18 + Math.random() * 26) + 'px;pointer-events:none;transition:left 0.55s cubic-bezier(.34,1.56,.64,1),top 0.55s cubic-bezier(.34,1.56,.64,1),opacity 0.3s;opacity:0;filter:drop-shadow(0 0 5px rgba(120,0,180,0.4));';
+          el.textContent = ems[Math.floor(Math.random() * ems.length)];
+          var edge = Math.floor(Math.random() * 4), sx, sy;
+          if (edge === 0) { sx = Math.random() * W; sy = -44; } else if (edge === 1) { sx = W + 44; sy = Math.random() * H; } else if (edge === 2) { sx = Math.random() * W; sy = H + 44; } else { sx = -44; sy = Math.random() * H; }
+          el.style.left = sx + 'px'; el.style.top = sy + 'px';
+          ov.appendChild(el);
+          var tx = 80 + Math.random() * (W - 160), ty = 80 + Math.random() * (H - 160), dl = Math.random() * 1100;
+          setTimeout(function () { el.style.opacity = '1'; el.style.left = tx + 'px'; el.style.top = ty + 'px'; }, dl);
+        })();
+      }
+      snd('screech');
+      setTimeout(function () { snd('screech'); }, 550);
+      setTimeout(function () {
+        var W2 = window.innerWidth, H2 = window.innerHeight;
+        ov.querySelectorAll('div').forEach(function (el) {
+          var e2 = Math.floor(Math.random() * 4), ex, ey;
+          if (e2 === 0) { ex = Math.random() * W2; ey = -65; } else if (e2 === 1) { ex = W2 + 65; ey = Math.random() * H2; } else if (e2 === 2) { ex = Math.random() * W2; ey = H2 + 65; } else { ex = -65; ey = Math.random() * H2; }
+          el.style.transition = 'left 0.5s ease-in,top 0.5s ease-in,opacity 0.4s';
+          el.style.left = ex + 'px'; el.style.top = ey + 'px'; el.style.opacity = '0';
+        });
+        setTimeout(function () { ov.style.display = 'none'; ov.innerHTML = ''; rfOn = false; }, 750);
+      }, 3000);
+    }
+
+    /* ==== FUN FEATURE ACTIONS ==== */
+    var GQ = [
+      ["👻 Gusteau Speaks", "You must be imaginative, strong-hearted. You must try things that may not work. And you must not let anyone define your limits because of where you come from."],
+      ["👻 Gusteau Speaks", "Food always comes to those who love to cook. Even when it shouldn't, even when it cannot."],
+      ["👻 Gusteau Speaks", "Anyone can cook. But only the fearless can be great. You are not fearless, Linguini. But the rat is."],
+      ["👻 Gusteau Speaks", "Good food is like music you can taste, color you can smell. There is excellence all around you. You need only be open to it."]
+    ];
+    var gqi = 0;
+    function playGusteauQuote() { showPopup(GQ[gqi % GQ.length][0], GQ[gqi % GQ.length][1]); gqi++; }
+
+    function coletteWarning() {
+      document.body.style.outline = '5px solid #8B0000';
+      setTimeout(function () { document.body.style.outline = ''; }, 2000);
+      showPopup('⚠ Colette Is Watching', 'She knows something is wrong with your hat. Whatever you do — do NOT adjust it. Stand very still. Act like a completely normal chef. You are doing terribly.');
+    }
+    function egoReview() {
+      showPopup('🎩 Anton Ego — Official Review', 'Not everyone can become a great artist, but a great artist can come from anywhere. The great artist I reviewed tonight came from under a chef\'s hat. He was a rat. The dish was ratatouille. It was the finest thing I have tasted in thirty years.');
+    }
+    function souffleAlert() {
+      showPopup('😱 Souffle Collapse Detected', 'The souffle has begun its descent. It rose beautifully. It was perfect for exactly four seconds. Then it heard Ego had arrived. It collapsed out of sheer terror. Remy is devastated. The table has ordered creme brulee instead.');
+    }
+
+    /* scrollTo helper */
+    function scrollTo(sel) { var el = document.querySelector(sel); if (el) el.scrollIntoView({ behavior: 'smooth' }); }
+
+    /* ==== RANDOM POPUPS ==== */
+    var RP = [
+      ['🐀 Rat Detected', 'A rat has been spotted near the butter. This is normal. This is Remy. Please do not alert the inspector.'],
+      ['⚠ Souffle Alert', 'The souffle is thinking about collapsing. Remy suggests whispering encouraging words to it.'],
+      ['🍷 Wine Spill', 'Table 7 knocked over a 1987 Bordeaux. Remy weeps. The evening continues.'],
+      ['📋 Health Inspection', 'An inspector is approaching. Hide the rat. ALL the rats. Gusteau\'s has more than one. Do not write that down.']
+    ];
+    var rpt = 0;
+    setInterval(function () {
+      if (Date.now() - rpt > 32000) { rpt = Date.now(); var p = RP[Math.floor(Math.random() * RP.length)]; showPopup(p[0], p[1]); }
+    }, 36000);
+
+    /* ==== AMBIENT SOUND ==== */
+    setInterval(function () {
+      try {
+        var c = actx(), t = c.currentTime;
+        var o = c.createOscillator(), g = c.createGain();
+        o.type = 'sine'; o.frequency.setValueAtTime(210, t); o.frequency.setValueAtTime(145, t + 0.7);
+        g.gain.setValueAtTime(0.025, t); g.gain.linearRampToValueAtTime(0.04, t + 0.5); g.gain.exponentialRampToValueAtTime(0.001, t + 1.6);
+        o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + 1.6);
+      } catch (e) { }
+    }, 14000);
+  </script>
+</body>
+
+</html>
